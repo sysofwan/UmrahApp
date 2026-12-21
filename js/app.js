@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v8"). */
-  const APP_VERSION = 8;
+  /* Keep in step with VERSION in sw.js ("umrah-v9"). */
+  const APP_VERSION = 9;
   const KEY_IDX = "umrah.idx";
   const KEY_SET = "umrah.settings";
   const view = document.getElementById("view");
@@ -181,17 +181,19 @@
     if (e.key === "ArrowLeft") go(-1);
   });
 
-  /* iOS home-screen apps can lay the page out shorter than the screen (WebKit
-     bug 313800), leaving a gap under the footer. Stretch the body to the screen. */
+  /* iOS home-screen apps can get a web view shorter than the screen (WebKit
+     bug 313800): it stops above the home indicator, but safe-area-inset-bottom
+     is still reported, which leaves a gap under the footer. When that happens,
+     drop the bottom safe-area padding (class "short-vp" on <html>). */
   const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
   function fitScreen() {
-    const b = document.body.style;
-    b.height = ""; b.bottom = "";
-    if (navigator.standalone !== true) return; // iOS home-screen app only
-    const portrait = window.innerHeight >= window.innerWidth;
-    const sh = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
-    const gap = sh - window.innerHeight;
-    if (gap > 8 && gap < 140) { b.bottom = "auto"; b.height = sh + "px"; }
+    let short = false;
+    if (navigator.standalone === true) { // iOS home-screen app only
+      const portrait = window.innerHeight >= window.innerWidth;
+      const sh = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+      short = sh - window.innerHeight > 8;
+    }
+    document.documentElement.classList.toggle("short-vp", short);
   }
   fitScreen();
   window.addEventListener("resize", fitScreen);

@@ -158,6 +158,8 @@ ul.legend li { margin: 6px 0; display: flex; gap: 8px; align-items: baseline; }
   background: rgba(246,243,236,.94); backdrop-filter: blur(8px);
   border-top: 1px solid var(--line);
 }
+.short-vp .bottom { height: var(--bot-h); padding-bottom: 12px; }
+.short-vp .sheet { padding-bottom: 20px; }
 .btn { border: 0; border-radius: 14px; padding: 0 18px; height: 52px; font-weight: 700; font-size: 16px; cursor: pointer; }
 .btn.primary { flex: 1; background: var(--accent); color: #fff; }
 .btn.primary.round { background: var(--gold); color: #1b1300; }
