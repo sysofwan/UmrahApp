@@ -191,6 +191,7 @@ ul.legend li { margin: 6px 0; display: flex; gap: 8px; align-items: baseline; }
 .row input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); }
 .row input[type=range] { accent-color: var(--accent); }
 .hint { font-size: .85em; color: var(--muted); margin: 6px 2px; }
+.ver { font-size: 12px; font-variant-numeric: tabular-nums; opacity: .8; }
 
 @media (min-width: 700px) {
   .screen { padding-top: 28px; }

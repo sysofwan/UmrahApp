@@ -1,4 +1,6 @@
 (() => {
+  /* Keep in step with VERSION in sw.js ("umrah-v8"). */
+  const APP_VERSION = 8;
   const KEY_IDX = "umrah.idx";
   const KEY_SET = "umrah.settings";
   const view = document.getElementById("view");
@@ -179,6 +181,22 @@
     if (e.key === "ArrowLeft") go(-1);
   });
 
+  /* iOS home-screen apps can lay the page out shorter than the screen (WebKit
+     bug 313800), leaving a gap under the footer. Stretch the body to the screen. */
+  const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  function fitScreen() {
+    const b = document.body.style;
+    b.height = ""; b.bottom = "";
+    if (navigator.standalone !== true) return; // iOS home-screen app only
+    const portrait = window.innerHeight >= window.innerWidth;
+    const sh = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+    const gap = sh - window.innerHeight;
+    if (gap > 8 && gap < 140) { b.bottom = "auto"; b.height = sh + "px"; }
+  }
+  fitScreen();
+  window.addEventListener("resize", fitScreen);
+  window.addEventListener("orientationchange", () => setTimeout(fitScreen, 300));
+
   /* Dragging on the top or bottom bar must not scroll anything (iOS PWA). */
   document.querySelectorAll(".top, .bottom").forEach((bar) =>
     bar.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false }));
@@ -238,8 +256,22 @@
     document.getElementById("set-en").checked = settings.en;
     document.getElementById("set-wake").checked = settings.wake;
     document.getElementById("set-size").value = settings.size;
+    showVersion();
     openSheet(setSheet);
   });
+  async function showVersion() {
+    const el = document.getElementById("version");
+    let cache = "none";
+    try { cache = (await caches.keys()).filter((k) => k.startsWith("umrah-v")).join(", ") || "none"; } catch (e) {}
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)";
+    document.body.appendChild(probe);
+    const cs = getComputedStyle(probe), sat = parseInt(cs.paddingTop), sab = parseInt(cs.paddingBottom);
+    probe.remove();
+    el.textContent = `Version ${APP_VERSION} · cache ${cache} · ` +
+      `${standalone ? "app" : "browser"} ${window.innerWidth}×${window.innerHeight} / screen ${screen.width}×${screen.height}` +
+      ` · body ${Math.round(document.body.getBoundingClientRect().height)} · safe ${sat}/${sab}`;
+  }
   const save = () => localStorage.setItem(KEY_SET, JSON.stringify(settings));
   document.getElementById("set-en").addEventListener("change", (e) => { settings.en = e.target.checked; save(); render(); });
   document.getElementById("set-size").addEventListener("input", (e) => { settings.size = +e.target.value; save(); document.documentElement.style.setProperty("--fs", settings.size); });

@@ -13,7 +13,7 @@ Static HTML/CSS/JS with no build step. Works offline after the first visit (serv
 | `js/illustrations.js` | Inline SVG diagrams (maṭāf, saʿī, miqāt map, iḥrām, etc.) |
 | `js/app.js` | Rendering, swipe/keyboard navigation, progress, settings, wake lock |
 | `css/style.css` | Styles |
-| `sw.js` | Offline cache. **Bump `VERSION` on each deploy** |
+| `sw.js` | Offline cache. **Bump `VERSION` on each deploy** (and `APP_VERSION` in `js/app.js`, shown in Settings) |
 
 ## Run locally
 
