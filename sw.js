@@ -1,5 +1,5 @@
 /* Offline support: precache the app shell, cache fonts at runtime. Bump VERSION on every deploy, and APP_VERSION in js/app.js to match. */
-const VERSION = "umrah-v24";
+const VERSION = "umrah-v25";
 const ASSETS = [
   "./",
   "index.html",
@@ -11,6 +11,7 @@ const ASSETS = [
   "icons/icon.svg",
   "icons/icon-192.png",
   "icons/icon-512.png",
+  "icons/apple-touch-icon.png",
   "img/kaaba.webp",
   "img/ihram.webp",
   "img/miqat.webp",

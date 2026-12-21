@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v24"). */
-  const APP_VERSION = 24;
+  /* Keep in step with VERSION in sw.js ("umrah-v25"). */
+  const APP_VERSION = 25;
   /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
      Every file here must also be listed in ASSETS in sw.js. */
   const IMAGES = {

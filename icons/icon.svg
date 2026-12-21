@@ -1,10 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#0f3b3a"/>
-  <polygon points="150,170 330,186 330,370 150,352" fill="#141417"/>
-  <polygon points="330,186 382,170 382,350 330,370" fill="#050506"/>
-  <polygon points="150,170 202,152 382,170 330,186" fill="#2a2a30"/>
-  <polygon points="150,208 330,224 330,244 150,228" fill="#c9a24a"/>
-  <polygon points="330,224 382,208 382,228 330,244" fill="#a8862f"/>
-  <polygon points="262,268 304,272 304,336 262,332" fill="#c9a24a"/>
-  <ellipse cx="256" cy="400" rx="190" ry="26" fill="none" stroke="#e6c878" stroke-width="6" opacity=".55"/>
+  <!-- The Kaʿbah from the front (the door face): gold band in the upper part, door raised and toward
+       the left, near the Black Stone corner. Everything sits inside the centre 80% for maskable crops. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="62%">
+      <stop offset="0" stop-color="#13665e"/>
+      <stop offset="1" stop-color="#0f3b3a"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect x="128" y="116" width="256" height="270" fill="#111114"/>
+  <rect x="128" y="176" width="256" height="26" fill="#c9a24a"/>
+  <rect x="162" y="256" width="44" height="76" fill="#c9a24a"/>
+  <rect x="118" y="386" width="276" height="10" fill="#f6f3ec"/>
 </svg>
