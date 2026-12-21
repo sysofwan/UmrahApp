@@ -18,8 +18,12 @@
   --ar-font: "Amiri", "Scheherazade New", "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", serif;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+/* The document never scrolls: only #view and the sheets do. This avoids iOS
+   standalone-mode bugs (footer gap, frozen scrolling after dragging a bar). */
 body {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   background: var(--bg);
   color: var(--ink);
@@ -33,7 +37,7 @@ button { font: inherit; color: inherit; }
 
 /* Top bar */
 .top {
-  position: fixed; inset: 0 0 auto 0; z-index: 10;
+  position: relative; flex: none; z-index: 10;
   height: calc(var(--top-h) + env(safe-area-inset-top));
   padding: env(safe-area-inset-top) 8px 0;
   display: flex; align-items: center; gap: 4px;
@@ -49,10 +53,9 @@ button { font: inherit; color: inherit; }
 
 /* Main view */
 #view {
-  position: fixed; left: 0; right: 0;
-  top: calc(var(--top-h) + env(safe-area-inset-top));
-  bottom: calc(var(--bot-h) + env(safe-area-inset-bottom));
+  position: relative; flex: 1 1 auto; min-height: 0;
   overflow-y: auto; overflow-x: hidden;
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
 }
@@ -147,7 +150,8 @@ ul.legend li { margin: 6px 0; display: flex; gap: 8px; align-items: baseline; }
 
 /* Bottom nav */
 .bottom {
-  position: fixed; inset: auto 0 0 0; z-index: 10;
+  position: relative; flex: none; z-index: 10;
+  touch-action: none;
   height: calc(var(--bot-h) + env(safe-area-inset-bottom));
   padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
   display: flex; gap: 10px;
@@ -167,7 +171,7 @@ ul.legend li { margin: 6px 0; display: flex; gap: 8px; align-items: baseline; }
 #scrim.open { opacity: 1; pointer-events: auto; }
 .sheet {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  max-height: 82vh; overflow-y: auto;
+  max-height: 82vh; max-height: 82dvh; overflow-y: auto; overscroll-behavior: contain;
   background: var(--bg); border-radius: 20px 20px 0 0;
   padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
   transform: translateY(105%); transition: transform .25s ease;

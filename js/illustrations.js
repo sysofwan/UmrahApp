@@ -80,7 +80,7 @@ const ILLUS = (() => {
       <!-- corners -->
       <circle cx="${Sth[0]}" cy="${Sth[1]}" r="4" fill="${C.gold}"/>
       ${T(cx, Sth[1] + 18, "Yemeni Corner", { size: 10, weight: 700 })}
-      ${T(cx, Sth[1] + 30, "usually too crowded — walk on", { size: 8, fill: C.muted })}
+      ${T(cx, Sth[1] + 30, "too crowded — walk on", { size: 8, fill: C.muted })}
       ${T(W[0] - 8, cy + 4, "Shāmī", { size: 9, anchor: "end", fill: C.muted })}
       ${T(N[0] + 6, N[1] - 8, "ʿIrāqī", { size: 9, anchor: "start", fill: C.muted })}
       <!-- door + maqam -->
@@ -90,8 +90,8 @@ const ILLUS = (() => {
       ${T(284, 52, "Maqām", { size: 9.5, weight: 700 })}
       ${T(284, 64, "Ibrāhīm", { size: 9.5, weight: 700 })}
       <!-- yamani dua label -->
-      ${T(250, 252, "رَبَّنَا آتِنَا", { size: 11, fill: "#8a6d27", weight: 700, ar: true })}
-      ${T(250, 263, "between the two corners", { size: 8, fill: C.muted })}
+      ${T(262, 252, "رَبَّنَا آتِنَا", { size: 11, fill: "#8a6d27", weight: 700, ar: true })}
+      ${T(262, 263, "between the two corners", { size: 8, fill: C.muted })}
       <!-- compass & legend -->
       <g transform="translate(22 230)"><path d="M0 12 L6 -6 L12 12 L6 7 z" fill="${C.muted}"/>${T(6, 26, "N", { size: 9, fill: C.muted, weight: 700 })}</g>
       ${T(24, 282, "Kaʿbah on your LEFT ↺", { size: 10, anchor: "start", fill: C.accent, weight: 700 })}

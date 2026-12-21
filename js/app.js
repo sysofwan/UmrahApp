@@ -179,6 +179,10 @@
     if (e.key === "ArrowLeft") go(-1);
   });
 
+  /* Dragging on the top or bottom bar must not scroll anything (iOS PWA). */
+  document.querySelectorAll(".top, .bottom").forEach((bar) =>
+    bar.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false }));
+
   /* Swipe: horizontal only, ignore when scrolling vertically */
   let sx = 0, sy = 0, dx = 0, tracking = false, locked = null;
   view.addEventListener("touchstart", (e) => {

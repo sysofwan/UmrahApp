@@ -1,5 +1,5 @@
 /* Offline support: precache the app shell, cache fonts at runtime. Bump VERSION on every deploy. */
-const VERSION = "umrah-v6";
+const VERSION = "umrah-v7";
 const ASSETS = [
   "./",
   "index.html",
