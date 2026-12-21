@@ -8,6 +8,10 @@ short English labels well.
 
 - **Labels: short English only, exactly as written in the prompt.** Use the plain spellings given
   (Safa, Hijr Ismail): models often drop or mangle diacritics like ṣ and ā.
+- **Labels shrink with the picture.** On a phone, images are shown about 7× smaller than
+  generated. Ask for **large, bold labels, few words**: text height about 1/20 of the image height.
+  For hero pictures with captions (like `ihram`), it's better to leave the labels off; the app shows
+  them as text under the picture.
 - **No Arabic text at all**, and no pseudo-Arabic. Models invent script that looks like Qur'an
   verses but isn't. Kiswah bands and door panels should be abstract ornament.
 - **People are small, faceless, modestly dressed figures**, or only hands and feet.
