@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v12"). */
-  const APP_VERSION = 12;
+  /* Keep in step with VERSION in sw.js ("umrah-v13"). */
+  const APP_VERSION = 13;
   /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
      Every file here must also be listed in ASSETS in sw.js. */
   const IMAGES = {
@@ -8,6 +8,8 @@
     // labels: one caption per equal-width column, under each figure (kept as text so it stays readable).
     ihram: { src: "img/ihram.webp", w: 1200, h: 703, alt: "Iḥrām clothing: a man in two white sheets, the same man in iḍṭibāʿ with the right shoulder bare, and a woman in ordinary modest clothes",
       labels: ["Men: two white sheets", "During ṭawāf: right shoulder bare", "Women: normal modest clothes"] },
+    miqat: { src: "img/miqat.webp", w: 1100, h: 1114, alt: "Map of the five miqāt around Makkah: Dhul-Ḥulayfah near Madinah to the north, al-Juḥfah to the north-west, Dhāt ʿIrq to the north-east, Qarn al-Manāzil to the east and Yalamlam to the south. Jeddah is inside the boundary.",
+      caption: "Not to scale. Enter iḥrām at the miqāt on your route. Jeddah is inside the boundary." },
   };
   const KEY_IDX = "umrah.idx";
   const KEY_SET = "umrah.settings";
@@ -154,7 +156,8 @@
     const img = s.hero && IMAGES[s.hero];
     const hero = !s.hero ? ""
       : img ? `<figure class="illus hero"><img src="${img.src}" alt="${img.alt}" width="${img.w}" height="${img.h}" decoding="async">${
-          img.labels ? `<figcaption class="cols" aria-hidden="true">${img.labels.map((l) => `<span>${l}</span>`).join("")}</figcaption>` : ""}</figure>`
+          img.labels ? `<figcaption class="cols" aria-hidden="true">${img.labels.map((l) => `<span>${l}</span>`).join("")}</figcaption>`
+          : img.caption ? `<figcaption>${img.caption}</figcaption>` : ""}</figure>`
       : `<figure class="illus hero">${ILLUS[s.hero](s.heroOpts || {})}</figure>`;
     const counter = s.counter ? renderCounter(s.counter) : "";
     const blocks = s.blocks.map(renderBlock).join("");
