@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v13"). */
-  const APP_VERSION = 13;
+  /* Keep in step with VERSION in sw.js ("umrah-v14"). */
+  const APP_VERSION = 14;
   /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
      Every file here must also be listed in ASSETS in sw.js. */
   const IMAGES = {
@@ -10,6 +10,7 @@
       labels: ["Men: two white sheets", "During ṭawāf: right shoulder bare", "Women: normal modest clothes"] },
     miqat: { src: "img/miqat.webp", w: 1100, h: 1114, alt: "Map of the five miqāt around Makkah: Dhul-Ḥulayfah near Madinah to the north, al-Juḥfah to the north-west, Dhāt ʿIrq to the north-east, Qarn al-Manāzil to the east and Yalamlam to the south. Jeddah is inside the boundary.",
       caption: "Not to scale. Enter iḥrām at the miqāt on your route. Jeddah is inside the boundary." },
+    door: { src: "img/door.webp", w: 1200, h: 676, alt: "Stepping into the masjid through a gold door, right foot first. The left foot is first when going out." },
   };
   const KEY_IDX = "umrah.idx";
   const KEY_SET = "umrah.settings";

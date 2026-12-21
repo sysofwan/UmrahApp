@@ -1,5 +1,5 @@
 /* Offline support: precache the app shell, cache fonts at runtime. Bump VERSION on every deploy, and APP_VERSION in js/app.js to match. */
-const VERSION = "umrah-v13";
+const VERSION = "umrah-v14";
 const ASSETS = [
   "./",
   "index.html",
@@ -14,6 +14,7 @@ const ASSETS = [
   "img/kaaba.webp",
   "img/ihram.webp",
   "img/miqat.webp",
+  "img/door.webp",
 ];
 
 self.addEventListener("install", (e) => {
