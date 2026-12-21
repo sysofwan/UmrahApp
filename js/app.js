@@ -1,6 +1,11 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v10"). */
-  const APP_VERSION = 10;
+  /* Keep in step with VERSION in sw.js ("umrah-v11"). */
+  const APP_VERSION = 11;
+  /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
+     Every file here must also be listed in ASSETS in sw.js. */
+  const IMAGES = {
+    kaaba: { src: "img/kaaba.webp", w: 1200, h: 750, alt: "The Kaʿbah in Masjid al-Ḥarām, with its gold door, the Black Stone at the corner and the curved wall of Ḥijr Ismāʿīl" },
+  };
   const KEY_IDX = "umrah.idx";
   const KEY_SET = "umrah.settings";
   const view = document.getElementById("view");
@@ -143,7 +148,10 @@
     nextBtn.querySelector("span").textContent = s.nextLabel || (idx === SCREENS.length - 1 ? "End" : "Next");
     nextBtn.classList.toggle("round", !!s.counter);
 
-    const hero = s.hero ? `<figure class="illus hero">${ILLUS[s.hero](s.heroOpts || {})}</figure>` : "";
+    const img = s.hero && IMAGES[s.hero];
+    const hero = !s.hero ? ""
+      : img ? `<figure class="illus hero"><img src="${img.src}" alt="${img.alt}" width="${img.w}" height="${img.h}" decoding="async"></figure>`
+      : `<figure class="illus hero">${ILLUS[s.hero](s.heroOpts || {})}</figure>`;
     const counter = s.counter ? renderCounter(s.counter) : "";
     const blocks = s.blocks.map(renderBlock).join("");
     const after = s.refsAfter ? renderBlock({ t: "refs", items: s.refsAfter }) : "";
