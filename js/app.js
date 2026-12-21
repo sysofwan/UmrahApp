@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v17"). */
-  const APP_VERSION = 17;
+  /* Keep in step with VERSION in sw.js ("umrah-v18"). */
+  const APP_VERSION = 18;
   /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
      Every file here must also be listed in ASSETS in sw.js. */
   const IMAGES = {
@@ -15,6 +15,8 @@
       labels: ["1. Kiss it", "2. Touch it, kiss your hand", "3. Point, say Allāhu akbar"],
       caption: "Pick whichever is easy. If you only point, don't kiss your hand." },
     maqam: { src: "img/maqam.webp", w: 1200, h: 768, alt: "Praying two rakʿahs with Maqām Ibrāhīm between you and the Kaʿbah, both shoulders covered" },
+    // Mirrored from the original so the cup is in the right hand.
+    zamzam: { src: "img/zamzam.webp", w: 1100, h: 907, alt: "A cup of Zamzam water held in the right hand, in front of the Zamzam coolers and stacks of cups" },
     door: { src: "img/door.webp", w: 1200, h: 676, alt: "Stepping into the masjid through a gold door, right foot first. The left foot is first when going out." },
   };
   /* A generated image, with optional per-column labels under it and an optional caption. */
