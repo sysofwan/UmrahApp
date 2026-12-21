@@ -99,6 +99,7 @@ svg text.svg-ar { font-family: var(--ar-font); }
   color: #111;
   word-spacing: .05em;
 }
+.ar-quote { display: block; direction: rtl; font-size: 1.35em; line-height: 2; }
 .ar-inline { font-family: var(--ar-font); font-size: 1.25em; line-height: 1.8; direction: rtl; unicode-bidi: isolate; }
 .en { margin: 0 0 8px; color: var(--muted); }
 .dnote { margin: 0 0 8px; font-weight: 600; color: var(--accent); }

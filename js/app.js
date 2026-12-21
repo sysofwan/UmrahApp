@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v9"). */
-  const APP_VERSION = 9;
+  /* Keep in step with VERSION in sw.js ("umrah-v10"). */
+  const APP_VERSION = 10;
   const KEY_IDX = "umrah.idx";
   const KEY_SET = "umrah.settings";
   const view = document.getElementById("view");

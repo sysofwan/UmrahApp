@@ -346,7 +346,18 @@ SCREENS.push({
   subtitle: "Make heartfelt du‘ā’ in your own words",
   hero: "kaaba",
   blocks: [
-    p("Thank Allah and praise Him, then make du‘ā' for whatever you wish, in any language. Take a moment before you join the ṭawāf."),
+    p("There is no special dua for this moment. Take a moment before you join the ṭawāf, and make du‘ā' in this order:"),
+    steps([
+      "<b>Praise Allah</b> and thank Him.",
+      "<b>Send ṣalawāt</b> on the Prophet ﷺ.",
+      "<b>Ask</b> for whatever you wish, in any language.",
+    ]),
+    p("The Prophet ﷺ heard a man make du‘ā' without praising Allah or sending ṣalawāt, and said he had been hasty. Then he taught:"),
+    p("<span class='ar ar-quote'>إِذَا صَلَّى أَحَدُكُمْ فَلْيَبْدَأْ بِتَحْمِيدِ اللَّهِ وَالثَّنَاءِ عَلَيْهِ، ثُمَّ لْيُصَلِّ عَلَى النَّبِيِّ ﷺ، ثُمَّ لْيَدْعُ بَعْدُ بِمَا شَاءَ</span>"),
+    refs([
+      S("Order of du‘ā' — Sunan Abī Dāwūd 1481", sun("abudawud", 1481), "sahih"),
+      S("Jāmiʿ at-Tirmidhī 3477", sun("tirmidhi", 3477), "sahih"),
+    ]),
   ],
 });
 
