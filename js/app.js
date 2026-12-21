@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v16"). */
-  const APP_VERSION = 16;
+  /* Keep in step with VERSION in sw.js ("umrah-v17"). */
+  const APP_VERSION = 17;
   /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
      Every file here must also be listed in ASSETS in sw.js. */
   const IMAGES = {
@@ -14,6 +14,7 @@
     istilam: { src: "img/istilam.webp", w: 1200, h: 388, alt: "Three ways to greet the Black Stone: kiss it; touch it with your right hand and kiss your hand; or, from a distance, raise your right hand towards it and say Allāhu akbar.",
       labels: ["1. Kiss it", "2. Touch it, kiss your hand", "3. Point, say Allāhu akbar"],
       caption: "Pick whichever is easy. If you only point, don't kiss your hand." },
+    maqam: { src: "img/maqam.webp", w: 1200, h: 768, alt: "Praying two rakʿahs with Maqām Ibrāhīm between you and the Kaʿbah, both shoulders covered" },
     door: { src: "img/door.webp", w: 1200, h: 676, alt: "Stepping into the masjid through a gold door, right foot first. The left foot is first when going out." },
   };
   /* A generated image, with optional per-column labels under it and an optional caption. */
