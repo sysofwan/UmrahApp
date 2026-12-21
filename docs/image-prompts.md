@@ -195,6 +195,37 @@ Check: lap 1 starts at **Safa**; lap 7 ends at **Marwah** (odd laps go Safa → 
 
 Check: the woman's cut is **only a fingertip's length**, not a haircut.
 
+Edit for the men's half, if trimming must show too:
+
+> Replace the left half with two small views of the back of a man's head, seen from behind, with
+> no face: on the left, the whole head shaved smooth; on the right, the hair clipped short and even
+> all over the head, with an electric hair clipper beside it. Keep the right half, the divider and
+> the style exactly the same. No text.
+
+## 11. `icon`: home-screen app icon
+
+**Square 1:1, 1024×1024 or larger.** Don't paste the shared style block: an icon needs a flatter
+style than the illustrations. Ask for no text at all.
+
+> A flat, modern app icon, square, full bleed. A deep teal background (#0f3b3a) with a very soft
+> radial glow, slightly lighter (#0f766e) behind the centre. In the centre, the Kaaba seen straight
+> from the front: a plain black block, slightly taller than it is wide, with crisp edges and a very
+> subtle cloth texture. Across the upper quarter of the block runs one plain, solid gold band
+> (#c9a24a), with no writing or pattern. Near the left edge of the block there is a small, simple
+> gold door, raised clearly off the ground: its bottom edge sits about a third of the way up the
+> block. The block stands on a thin cream base line (#f6f3ec). Keep the whole Kaaba inside the
+> middle 60% of the canvas, with even teal space around it. Bold, simple shapes that still read
+> clearly at 29 pixels. No people, no minarets, no clock tower, no crescent, no stars, no shadows
+> outside the block.
+>
+> Negative: text, letters, Arabic, calligraphy, pseudo-script, writing on the gold band, rounded
+> corners, a border, a frame, transparency, 3D render, photorealism, a gradient on the black block,
+> a gold rim around the icon.
+
+Check: no writing on the band; the door is **raised** and on the **left**; the corners are square
+(iOS and Android round them); the Kaʿbah sits well inside the centre, so Android's circle crop
+doesn't clip it.
+
 ---
 
 ## Delivering the images
