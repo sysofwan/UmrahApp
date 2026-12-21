@@ -1,10 +1,13 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v11"). */
-  const APP_VERSION = 11;
+  /* Keep in step with VERSION in sw.js ("umrah-v12"). */
+  const APP_VERSION = 12;
   /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
      Every file here must also be listed in ASSETS in sw.js. */
   const IMAGES = {
     kaaba: { src: "img/kaaba.webp", w: 1200, h: 750, alt: "The Kaʿbah in Masjid al-Ḥarām, with its gold door, the Black Stone at the corner and the curved wall of Ḥijr Ismāʿīl" },
+    // labels: one caption per equal-width column, under each figure (kept as text so it stays readable).
+    ihram: { src: "img/ihram.webp", w: 1200, h: 703, alt: "Iḥrām clothing: a man in two white sheets, the same man in iḍṭibāʿ with the right shoulder bare, and a woman in ordinary modest clothes",
+      labels: ["Men: two white sheets", "During ṭawāf: right shoulder bare", "Women: normal modest clothes"] },
   };
   const KEY_IDX = "umrah.idx";
   const KEY_SET = "umrah.settings";
@@ -150,7 +153,8 @@
 
     const img = s.hero && IMAGES[s.hero];
     const hero = !s.hero ? ""
-      : img ? `<figure class="illus hero"><img src="${img.src}" alt="${img.alt}" width="${img.w}" height="${img.h}" decoding="async"></figure>`
+      : img ? `<figure class="illus hero"><img src="${img.src}" alt="${img.alt}" width="${img.w}" height="${img.h}" decoding="async">${
+          img.labels ? `<figcaption class="cols" aria-hidden="true">${img.labels.map((l) => `<span>${l}</span>`).join("")}</figcaption>` : ""}</figure>`
       : `<figure class="illus hero">${ILLUS[s.hero](s.heroOpts || {})}</figure>`;
     const counter = s.counter ? renderCounter(s.counter) : "";
     const blocks = s.blocks.map(renderBlock).join("");
