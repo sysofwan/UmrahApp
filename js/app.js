@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v20"). */
-  const APP_VERSION = 20;
+  /* Keep in step with VERSION in sw.js ("umrah-v21"). */
+  const APP_VERSION = 21;
   /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
      Every file here must also be listed in ASSETS in sw.js. */
   const IMAGES = {
@@ -17,7 +17,7 @@
     maqam: { src: "img/maqam.webp", w: 1200, h: 768, alt: "Praying two rakʿahs with Maqām Ibrāhīm between you and the Kaʿbah, both shoulders covered" },
     // Mirrored from the original so the cup is in the right hand.
     zamzam: { src: "img/zamzam.webp", w: 1100, h: 907, alt: "A cup of Zamzam water held in the right hand, in front of the Zamzam coolers and stacks of cups" },
-    sai: { src: "img/sai.webp", w: 1200, h: 588, alt: "The saʿī corridor between Ṣafā and Marwah. Men walk briskly between the green lights, a short section nearer Ṣafā.",
+    sai: { src: "img/sai.webp", w: 1200, h: 484, alt: "The saʿī corridor between Ṣafā and Marwah. Men jog between the green lights, a short section nearer Ṣafā.",
       caption: "Start at Ṣafā, finish at Marwah: 7 laps. Ṣafā → Marwah is one lap." },
     door: { src: "img/door.webp", w: 1200, h: 676, alt: "Stepping into the masjid through a gold door, right foot first. The left foot is first when going out." },
   };
