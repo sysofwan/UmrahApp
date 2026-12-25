@@ -149,6 +149,8 @@ const note = (kind, text, src) => ({ t: "note", kind, text, src });
 const illus = (name, opts = {}) => ({ t: "illus", name, opts });
 const who = (men, women) => ({ t: "who", men, women });
 const refs = (items) => ({ t: "refs", items });
+/* Where the four madhhabs differ: one line per ruling, an optional closing line, and sources. */
+const madhhab = (items, tail, src) => ({ t: "madhhab", items, tail, src });
 
 /* ---------- Screens ---------- */
 const SCREENS = [];
@@ -267,6 +269,11 @@ SCREENS.push({
     dua("condition"),
     note("info", "<b>Pray first:</b> the Prophet ﷺ entered iḥrām after praying ẓuhr at Dhul-Ḥulayfah, and he was told: <span class='ar-inline'>«صَلِّ فِي هَذَا الْوَادِي الْمُبَارَكِ»</span>. Pray, then make your intention."),
     note("info", "The intention is in the heart. Declare it by saying <span class='ar-inline'>لَبَّيْكَ عُمْرَةً</span>, then begin the talbiyah."),
+    madhhab([
+      "<b>Talbiyah</b>: Ḥanafī: required to enter iḥrām, together with the intention. Mālikī: obligatory (wājib). Shāfiʿī and Ḥanbalī: Sunnah; the intention alone enters iḥrām.",
+    ], "Making the intention and then saying the talbiyah, as above, is valid in all four.", [
+      S("Rulings on the talbiyah — Dār al-Iftāʾ al-Miṣriyyah", "https://www.dar-alifta.org/ar/fatwa/details/23922", "general"),
+    ]),
     refs([
       S("The miqāts — Ṣaḥīḥ al-Bukhārī 1524", sun("bukhari", 1524), "sahih"),
       S("Dhāt ʿIrq set by ʿUmar — Ṣaḥīḥ al-Bukhārī 1531", sun("bukhari", 1531), "sahih"),
@@ -379,6 +386,13 @@ SCREENS.push({
     ]),
     { t: "istilam" },
     note("warn", "Don't push or hurt anyone to reach the Black Stone. Pointing from a distance is Sunnah: the Prophet ﷺ himself pointed. He ﷺ touched only the Black Stone and the Yemeni Corner, not the walls, the kiswah or the Maqām."),
+    madhhab([
+      "<b>Wuḍū'</b>: Ḥanafī: obligatory but not a condition; a ṭawāf without it still counts, but should be repeated while you are in Makkah, or made up with a sacrifice. Others: a condition; without it the ṭawāf doesn't count.",
+      "<b>Touching the opposite sex</b>: Shāfiʿī: any skin contact with a non-maḥram breaks wuḍū'. Mālikī and Ḥanbalī: only with desire. Ḥanafī: it doesn't break wuḍū'.",
+      "<b>If your wuḍū' breaks during ṭawāf</b>: Ḥanafī and Shāfiʿī: renew it and continue from where you stopped. Mālikī and Ḥanbalī: renew it and start the ṭawāf again.",
+    ], "", [
+      S("Wuḍū' breaking during ṭawāf — Dār al-Iftāʾ al-Miṣriyyah", "https://www.dar-alifta.org/ar/FatwaResearch/details/185", "general"),
+    ]),
     refs([
       S("Wuḍū' then ṭawāf — Ṣaḥīḥ al-Bukhārī 1614", sun("bukhari", 1614), "sahih"),
       S("Iḍṭibāʿ — Sunan Abī Dāwūd 1883 / Jāmiʿ at-Tirmidhī 859", sun("tirmidhi", 859), "hasan"),
@@ -451,6 +465,11 @@ SCREENS.push({
     dua("fatihah"),
     dua("kafirun"),
     dua("ikhlas"),
+    madhhab([
+      "<b>The two rakʿahs</b>: Ḥanafī, and Mālikī after an obligatory ṭawāf like this one: obligatory (wājib). Shāfiʿī and Ḥanbalī: a strongly recommended Sunnah.",
+    ], "Either way, pray them.", [
+      S("Ruling on the two rakʿahs of ṭawāf — Dār al-Iftāʾ al-Miṣriyyah", "https://www.dar-alifta.org/ar/fatwa/details/18702", "general"),
+    ]),
     refs([
       S("Ṣaḥīḥ Muslim 1218 (Jābir: the verse, the two sūrahs, the Maqām between him and the House)", sun("muslim", 1218), "sahih"),
       S("Order of the sūrahs — Sunan an-Nasā'ī 2963 (ṣaḥīḥ)", sun("nasai", 2963), "sahih"),
@@ -559,6 +578,12 @@ SCREENS.push({
     ),
     note("info", "Barbers are available around the Ḥaram, near Marwah. Women can trim privately at the hotel, by themselves or with a maḥram's help."),
     note("info", "Doing Ḥajj soon after this ʿUmrah? <b>Trim</b> now, so there is hair left to shave on the day of Eid."),
+    madhhab([
+      "<b>Its status</b>: Shāfiʿī: a pillar (rukn); your ʿUmrah isn't complete without it. Ḥanafī, Mālikī and Ḥanbalī: obligatory (wājib).",
+      "<b>The least a man may cut</b>: Ḥanafī: a quarter of the head. Shāfiʿī: three hairs. Mālikī and Ḥanbalī: the whole head.",
+    ], "Shaving or trimming the whole head, as above, is valid in all four.", [
+      S("How much to shave or trim — ad-Durar as-Saniyyah", "https://dorar.net/feqhia/3076", "general"),
+    ]),
     refs([
       S("Dua for those who shave, three times — Ṣaḥīḥ al-Bukhārī 1728", sun("bukhari", 1728), "sahih"),
       S("Ṣaḥīḥ Muslim 1302", sun("muslim", 1302), "sahih"),

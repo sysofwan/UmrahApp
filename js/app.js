@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v26"). */
-  const APP_VERSION = 26;
+  /* Keep in step with VERSION in sw.js ("umrah-v27"). */
+  const APP_VERSION = 27;
   /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
      Every file here must also be listed in ASSETS in sw.js. */
   const IMAGES = {
@@ -102,6 +102,7 @@
       sc.blocks.forEach((b) => {
         if (b.t === "refs") b.items.forEach(add);
         if (b.t === "note" && b.src) b.src.forEach(add);
+        if (b.t === "madhhab" && b.src) b.src.forEach(add);
       });
     });
     const groups = [
@@ -112,6 +113,7 @@
       ["Jāmiʿ at-Tirmidhī", (u) => u.includes("/tirmidhi")],
       ["Sunan an-Nasā'ī", (u) => u.includes("/nasai")],
       ["Sunan Ibn Mājah", (u) => u.includes("/ibnmajah")],
+      ["Fiqh rulings of the madhhabs", (u) => /dar-alifta|dorar\.net\/feqhia/.test(u)],
       ["Other hadith & athar", (u) => /dorar|hadithunlocked|hadithanswers/.test(u)],
       ["Official guidance", () => true],
     ];
@@ -152,6 +154,7 @@
       case "dua": return renderDua(b.key);
       case "note": return `<aside class="note ${b.kind}">${b.text}${b.src ? srcList(b.src) : ""}</aside>`;
       case "who": return `<section class="who"><div><h4>Men</h4><p>${b.men}</p></div><div><h4>Women</h4><p>${b.women}</p></div></section>`;
+      case "madhhab": return `<details class="refs madhhab"><summary>Where the madhhabs differ</summary><ul class="bul">${b.items.map((i) => `<li>${i}</li>`).join("")}</ul>${b.tail ? `<p class="hint">${b.tail}</p>` : ""}${b.src ? srcList(b.src) : ""}</details>`;
       case "refs": return `<details class="refs"><summary>References (${b.items.length})</summary>${srcList(b.items)}</details>`;
       case "istilam": return imageFigure(IMAGES.istilam);
       case "sources": return renderSources();
