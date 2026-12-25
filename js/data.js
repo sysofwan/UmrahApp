@@ -269,6 +269,7 @@ SCREENS.push({
     dua("condition"),
     note("info", "<b>Pray first:</b> the Prophet ﷺ entered iḥrām after praying ẓuhr at Dhul-Ḥulayfah, and he was told: <span class='ar-inline'>«صَلِّ فِي هَذَا الْوَادِي الْمُبَارَكِ»</span>. Pray, then make your intention."),
     note("info", "The intention is in the heart. Declare it by saying <span class='ar-inline'>لَبَّيْكَ عُمْرَةً</span>, then begin the talbiyah."),
+    note("warn", "<b>From this moment you are in iḥrām</b> until you cut your hair. No perfume, no cutting hair or nails, no intimacy, no hunting, and no marriage contract. Men: no stitched clothing and no head covering. Women: no niqāb and no gloves. <a href='#prohibitions'>See the full list</a>."),
     madhhab([
       "<b>Talbiyah</b>: Ḥanafī: required to enter iḥrām, together with the intention. Mālikī: obligatory (wājib). Shāfiʿī and Ḥanbalī: Sunnah; the intention alone enters iḥrām.",
     ], "Making the intention and then saying the talbiyah, as above, is valid in all four.", [
