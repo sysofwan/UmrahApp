@@ -392,7 +392,7 @@ SCREENS.push({
       "<b>If your wuḍū' breaks during ṭawāf</b>: Ḥanafī and Shāfiʿī: renew it and continue from where you stopped. Mālikī and Ḥanbalī: renew it and start the ṭawāf again.",
     ], "", [
       S("Wuḍū' breaking during ṭawāf — Dār al-Iftāʾ al-Miṣriyyah", "https://www.dar-alifta.org/ar/FatwaResearch/details/185", "general"),
-      S("Touching someone in the ṭawāf crowd — Ibn Bāz", "https://binbaz.org.sa/fatwas/15704", "general"),
+      S("Touching someone in the ṭawāf crowd — Ibn Bāz", "https://binbaz.org.sa/fatwas/15704/%D8%AD%D9%83%D9%85-%D8%B7%D9%88%D8%A7%D9%81-%D9%85%D9%86-%D9%84%D8%A7%D9%85%D8%B3-%D8%A7%D9%85%D8%B1%D8%A7%D8%A9-%D8%A7%D8%AC%D9%86%D8%A8%D9%8A%D8%A9", "general"),
     ]),
     refs([
       S("Wuḍū' then ṭawāf — Ṣaḥīḥ al-Bukhārī 1614", sun("bukhari", 1614), "sahih"),
