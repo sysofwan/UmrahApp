@@ -388,10 +388,11 @@ SCREENS.push({
     note("warn", "Don't push or hurt anyone to reach the Black Stone. Pointing from a distance is Sunnah: the Prophet ﷺ himself pointed. He ﷺ touched only the Black Stone and the Yemeni Corner, not the walls, the kiswah or the Maqām."),
     madhhab([
       "<b>Wuḍū'</b>: Ḥanafī: obligatory but not a condition; a ṭawāf without it still counts, but should be repeated while you are in Makkah, or made up with a sacrifice. Others: a condition; without it the ṭawāf doesn't count.",
-      "<b>Touching the opposite sex</b>: Shāfiʿī: any skin contact with a non-maḥram breaks wuḍū'. Mālikī and Ḥanbalī: only with desire. Ḥanafī: it doesn't break wuḍū'.",
+      "<b>Touching the opposite sex</b>: Shāfiʿī: any skin contact with a non-maḥram breaks wuḍū'. Mālikī and Ḥanbalī: only with desire. Ḥanafī: it doesn't break wuḍū'. Because ṭawāf is so crowded, many scholars, Shāfiʿī ones among them, allow a Shāfiʿī to follow another madhhab on this during ṭawāf.",
       "<b>If your wuḍū' breaks during ṭawāf</b>: Ḥanafī and Shāfiʿī: renew it and continue from where you stopped. Mālikī and Ḥanbalī: renew it and start the ṭawāf again.",
     ], "", [
       S("Wuḍū' breaking during ṭawāf — Dār al-Iftāʾ al-Miṣriyyah", "https://www.dar-alifta.org/ar/FatwaResearch/details/185", "general"),
+      S("Touching someone in the ṭawāf crowd — Ibn Bāz", "https://binbaz.org.sa/fatwas/15704", "general"),
     ]),
     refs([
       S("Wuḍū' then ṭawāf — Ṣaḥīḥ al-Bukhārī 1614", sun("bukhari", 1614), "sahih"),

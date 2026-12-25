@@ -1,6 +1,6 @@
 (() => {
-  /* Keep in step with VERSION in sw.js ("umrah-v27"). */
-  const APP_VERSION = 27;
+  /* Keep in step with VERSION in sw.js ("umrah-v28"). */
+  const APP_VERSION = 28;
   /* Generated artwork that replaces an SVG illustration (see docs/image-prompts.md).
      Every file here must also be listed in ASSETS in sw.js. */
   const IMAGES = {
@@ -113,7 +113,7 @@
       ["Jāmiʿ at-Tirmidhī", (u) => u.includes("/tirmidhi")],
       ["Sunan an-Nasā'ī", (u) => u.includes("/nasai")],
       ["Sunan Ibn Mājah", (u) => u.includes("/ibnmajah")],
-      ["Fiqh rulings of the madhhabs", (u) => /dar-alifta|dorar\.net\/feqhia/.test(u)],
+      ["Fiqh rulings of the madhhabs", (u) => /dar-alifta|binbaz|dorar\.net\/feqhia/.test(u)],
       ["Other hadith & athar", (u) => /dorar|hadithunlocked|hadithanswers/.test(u)],
       ["Official guidance", () => true],
     ];
